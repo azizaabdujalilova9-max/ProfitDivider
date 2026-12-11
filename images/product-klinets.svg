@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#D9E5F5"/>
+      <stop offset="1" stop-color="#8192AA"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".8" y2="1">
+      <stop stop-color="#D7DCE2"/>
+      <stop offset="1" stop-color="#66758A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#background)"/>
+  <path d="M0 421 164 368l171 36 154-68 166 53 145-32v243H0z" fill="#58677D"/>
+  <g stroke="#46556B" stroke-width="8" stroke-linejoin="round">
+    <path d="m31 421 45-88 93-17 63 58-19 86-100 40-77-24z" fill="url(#stone)"/>
+    <path d="m180 474 58-99 94-22 66 66-25 91-107 43-80-31z" fill="#ADB7C4"/>
+    <path d="m339 438 46-88 105-18 65 62-12 94-105 50-83-37z" fill="#7E8CA0"/>
+    <path d="m521 472 61-105 90-18 75 58-15 93-104 52-84-30z" fill="#BBC4CF"/>
+    <path d="m-31 530 44-77 85-24 64 53-18 86-93 42-82-24z" fill="#8C99AA"/>
+    <path d="m254 560 34-57 71-25 59 40-9 75H263z" fill="#717F92"/>
+    <path d="m454 570 43-77 82-21 50 48-13 80H466z" fill="#D1D6DC"/>
+    <path d="m675 555 42-73 83-21v139H680z" fill="#8491A3"/>
+  </g>
+  <path d="m79 342 90-26 35 27-93 14zM257 402l78-30 30 33-94 22zM405 367l86-18 30 32-89 16z" fill="#F2F5FB" opacity=".55"/>
+</svg>

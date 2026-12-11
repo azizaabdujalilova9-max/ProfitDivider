@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#849BB4"/>
+      <stop offset=".58" stop-color="#3B5069"/>
+      <stop offset="1" stop-color="#0B1F44"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#DDF4FF" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#6CBCE8" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="belt" x2="0" y2="1">
+      <stop stop-color="#6D7D91"/>
+      <stop offset="1" stop-color="#273A54"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#background)"/>
+  <path d="M0 470 280 405l235 38 288-73 240 64 237-42v328H0z" fill="#263951"/>
+  <path d="M0 550q197-44 368 14t344-20 324 9 244-25v192H0z" fill="#0B1F44"/>
+  <path d="M0 605q187-37 361 20t355-22 343 16 221-15v116H0z" fill="#C9A24B" opacity=".8"/>
+  <path d="M125 204h1028l-75 63H194z" fill="#1C2F49"/>
+  <path d="M182 260h939l-44 39H227z" fill="#B9C5D3"/>
+  <path d="M245 299 1105 299 1268 575 46 575z" fill="url(#belt)"/>
+  <path d="M274 315 1086 315 1208 525 112 525z" fill="#43556D"/>
+  <g fill="url(#water)">
+    <path d="M304 78h17v154h-17zM348 78h10v186h-10zM391 78h18v167h-18zM447 78h11v201h-11zM502 78h16v188h-16z"/>
+    <path d="M840 77h14v181h-14zM888 77h18v202h-18zM945 77h11v177h-11zM1000 77h17v190h-17z"/>
+  </g>
+  <g fill="#DDF4FF" opacity=".7">
+    <circle cx="281" cy="249" r="7"/><circle cx="371" cy="276" r="6"/><circle cx="473" cy="253" r="8"/>
+    <circle cx="796" cy="268" r="7"/><circle cx="930" cy="283" r="6"/><circle cx="1034" cy="250" r="8"/>
+  </g>
+  <g stroke="#526176" stroke-width="8" stroke-linejoin="round">
+    <path d="m173 488 36-63 63-15 45 45-18 61-74 27-59-20z" fill="#AEB8C5"/>
+    <path d="m337 483 38-73 74-18 52 52-19 66-77 31-63-25z" fill="#68778B"/>
+    <path d="m514 492 41-67 67-14 48 44-15 69-78 24-60-23z" fill="#BAC4D0"/>
+    <path d="m696 481 34-62 73-16 51 46-12 67-76 25-64-23z" fill="#7E8CA0"/>
+    <path d="m876 490 41-70 71-14 49 51-18 62-74 27-63-24z" fill="#D0D6DE"/>
+    <path d="m1043 495 36-66 78-14 49 53-19 63-82 24-59-25z" fill="#8390A2"/>
+  </g>
+</svg>

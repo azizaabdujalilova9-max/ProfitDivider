@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-labelledby="title">
+  <title id="title">Profit Divider</title>
+  <rect width="520" height="120" fill="none"/>
+  <path d="M22 22h52c24 0 39 13 39 34S98 90 74 90H50v18H22V22zm28 22v24h22c8 0 13-4 13-12s-5-12-13-12H50z" fill="#C9A24B"/>
+  <path d="M59 12h42c32 0 52 17 52 44s-20 44-52 44H91V76h10c15 0 24-7 24-20s-9-20-24-20H59V12z" fill="#1F4B9C"/>
+  <text x="177" y="58" fill="#0B1F44" font-family="Montserrat, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="2">PROFIT</text>
+  <text x="177" y="93" fill="#1F4B9C" font-family="Montserrat, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="4">DIVIDER</text>
+</svg>

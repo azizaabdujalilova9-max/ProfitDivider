@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Ishlab chiqarishning ikkinchi videosi uchun poster</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#E7EEF9"/>
+      <stop offset="1" stop-color="#C6D3E8"/>
+    </linearGradient>
+    <linearGradient id="pile" x2=".8" y2="1">
+      <stop stop-color="#F5F0E3"/>
+      <stop offset=".55" stop-color="#C9A24B"/>
+      <stop offset="1" stop-color="#1F4B9C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="1030" cy="150" r="67" fill="#C9A24B"/>
+  <path d="M0 420 252 238l166 126 222-204 236 239 168-150 236 177v294H0z" fill="#1F4B9C"/>
+  <path d="M0 516 276 393l185 125 218-157 260 155 158-114 183 85v233H0z" fill="#0B1F44"/>
+  <path d="M108 589 193 488l112-44 97-95 92 42 113-95 92 73 107 11 123 117 105 27 101 65z" fill="url(#pile)"/>
+  <path d="M725 617 820 489l78-30 65-74 78 47 77 9 82 92 80 26v161H725z" fill="#C9A24B"/>
+  <g fill="#1F4B9C" opacity=".75">
+    <circle cx="330" cy="534" r="15"/><circle cx="394" cy="499" r="11"/>
+    <circle cx="479" cy="544" r="14"/><circle cx="580" cy="477" r="13"/>
+    <circle cx="680" cy="540" r="12"/><circle cx="895" cy="547" r="15"/>
+  </g>
+  <rect x="58" y="58" width="450" height="92" rx="4" fill="#FFFFFF" opacity=".96"/>
+  <text x="92" y="112" fill="#0B1F44" font-family="Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="3">PROFIT DIVIDER</text>
+  <text x="62" y="672" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4">ISHLAB CHIQARISH · 02</text>
+</svg>
