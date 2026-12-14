@@ -1,9 +1,21 @@
-// Zichlik qiymatlari tonna/m³ da; barcha hisoblar taxminiy.
-const DENSITY_TONS_PER_M3 = {
-  klinets: 1.5,
-  shebyon: 1.5,
-  qum: 1.6,
+// Narxlarni keyin faqat shu jadvaldagi pricePerTon va pricePerM3 qiymatlaridan o'zgartiring.
+const PRODUCTS_DATA = {
+  products: [
+    { id: "sheben-5-20", name: "Şeben 5–20 mm", image: "post/5-30 sheben.jpg", alt: "5–20 mm şeben", description: "Yo'l va qurilish ishlari uchun o'rta fraksiya.", density: 1.4, pricePerTon: 0, pricePerM3: 0, featured: true },
+    { id: "sheben-5-30", name: "Şeben 5–30 mm", image: "post/5-30 sheben_2.jpg", alt: "5–30 mm şeben", description: "Poydevor va qurilish ishlari uchun yirik fraksiya.", density: 1.4, pricePerTon: 0, pricePerM3: 0, featured: true },
+    { id: "washed-sand", name: "Yuvilgan qum", image: "images/product-qum.svg", alt: "Yuvilgan qum", description: "Beton, qorishma va qurilish ishlari uchun.", density: 1.6, pricePerTon: 0, pricePerM3: 0, featured: true },
+    { id: "klinets", name: "Klinets", image: "images/product-klinets.svg", alt: "Klinets toshlari", description: "Beton, yo'l ishlari va landshaft uchun.", density: 1.5, pricePerTon: 0, pricePerM3: 0, featured: true },
+    { id: "shagal", name: "Shagal", image: "images/product-shebyon.svg", alt: "Shagal toshlari", description: "Qurilish va obodonlashtirish uchun shag'al.", density: 1.4, pricePerTon: 0, pricePerM3: 0, featured: true },
+    { id: "sheben-0-5", name: "Şeben 0–5 mm", image: "post/5-20 sheben.jpg", alt: "0–5 mm şeben", description: "Mayda fraksiya (otsev).", density: 1.4, pricePerTon: 0, pricePerM3: 0, featured: false },
+    { id: "sheben-5-10", name: "Şeben 5–10 mm", image: "post/5-20 sheben_2.jpg", alt: "5–10 mm şeben", description: "Mayda şeben fraksiyasi.", density: 1.4, pricePerTon: 0, pricePerM3: 0, featured: false },
+  ],
+  equipment: [
+    { id: "small-truck", name: "ZIL / KamAZ", image: null, description: "10 tonnagacha bo'lgan yuklar uchun taxminiy tavsiya.", density: null, pricePerTon: 0, pricePerM3: 0, capacity: 10 },
+    { id: "large-truck", name: "Howo / Shacman", image: null, description: "10–30 tonnagacha bo'lgan yuklar uchun taxminiy tavsiya.", density: null, pricePerTon: 0, pricePerM3: 0, capacity: 30 },
+  ],
 };
+
+const ORDER_WHATSAPP_NUMBER = "998885294444";
 
 // Oʻzbekcha matnlar sahifadagi boshlangʻich koʻrinish; ruscha tarjimalar shu yerda.
 function normalizeUzbekText(text) {
@@ -96,6 +108,7 @@ const russianSource = {
   "Mahsulot doim omborda": "Материал всегда в наличии",
   "Qulay hamkorlik şartlari": "Удобные условия сотрудничества",
   "MAHSULOTLAR": "ПРОДУКЦИЯ",
+  "MAHSULOT": "МАТЕРИАЛ",
   "Loyihangiz uçun": "Для проекта нужны",
   "materiallar.": "материалы.",
   "Barça mahsulotlar": "Вся продукция",
@@ -104,6 +117,70 @@ const russianSource = {
   "Klinets": "Клинцевый щебень",
   "Beton, yöl işlari va landşaft uçun.": "Для бетона, дорожных работ и ландшафтного благоустройства.",
   "Narxni biliş": "Узнать цену",
+  "Asosiy mahsulotlar": "Основные материалы",
+  "Narxni hisoblash": "Рассчитать цену",
+  "Narx kelishuv asosida": "Цена по договорённости",
+  "Buyurtma berish": "Оформить заказ",
+  "Narx / tonna": "Цена / тонна",
+  "Narx / m³": "Цена / м³",
+  "so'm": "сум",
+  "Shagal": "Гравий",
+  "Shagal toshlari": "Гравий",
+  "Yo'l va qurilish ishlari uchun o'rta fraksiya.": "Средняя фракция для дорожных и строительных работ.",
+  "Poydevor va qurilish ishlari uchun yirik fraksiya.": "Крупная фракция для фундамента и строительства.",
+  "Beton, qorishma va qurilish ishlari uchun.": "Для бетона, растворов и строительных работ.",
+  "Qurilish va obodonlashtirish uchun shag'al.": "Гравий для строительства и благоустройства.",
+  "Mayda fraksiya (otsev).": "Мелкая фракция (отсев).",
+  "Mayda şeben fraksiyasi.": "Мелкая фракция щебня.",
+  "Texnika tavsiyasi": "Рекомендация по технике",
+  "Yuk hajmiga qarab transport tanlashga yordam beramiz.": "Поможем подобрать транспорт по объёму груза.",
+  "Yukingizga mos": "Для вашего груза",
+  "transport.": "подходящий транспорт.",
+  "TEXNIKA TAVSIYASI": "РЕКОМЕНДАЦИЯ ПО ТЕХНИКЕ",
+  "Hajmga qarab": "По объёму",
+  "mos transport.": "подходящий транспорт.",
+  "Hajmni": "Объём",
+  "tez aylantiring.": "быстро пересчитайте.",
+  "TONNA ↔ M³": "ТОННЫ ↔ М³",
+  "Miqdor": "Количество",
+  "Material va o'lchov birligini tanlang — taxminiy hajm, og'irlik va mos transport avtomatik hisoblanadi.": "Выберите материал и единицу измерения — примерный объём, вес и подходящий транспорт рассчитаются автоматически.",
+  "Zichlik taxminiy. Qiymatlarni app.js ichidagi PRODUCTS_DATA jadvalidan o'zgartirishingiz mumkin.": "Плотность указана примерно. Значения можно изменить в таблице PRODUCTS_DATA в app.js.",
+  "Tavsiya taxminiy. Aniq sig'im va mavjudlik buyurtma vaqtida tasdiqlanadi.": "Рекомендация примерная. Точная грузоподъёмность и наличие подтверждаются при заказе.",
+  "ZIL / KamAZ": "ЗИЛ / КамАЗ",
+  "Howo / Shacman": "Howo / Shacman",
+  "10 tonnagacha bo'lgan yuklar uchun taxminiy tavsiya.": "Примерная рекомендация для грузов до 10 тонн.",
+  "10–30 tonnagacha bo'lgan yuklar uchun taxminiy tavsiya.": "Примерная рекомендация для грузов 10–30 тонн.",
+  "Tezkor buyurtma": "Быстрый заказ",
+  "Buyurtma ma'lumotlari": "Данные заказа",
+  "Tanlangan mahsulot": "Выбранный материал",
+  "Hajmi": "Объём",
+  "O'lchov birligi": "Единица измерения",
+  "Tonna": "Тонна",
+  "Yetkazib berish tumani": "Район доставки",
+  "Bektemir": "Бектемир",
+  "Sergeli": "Сергелий",
+  "Yunusobod": "Юнусабад",
+  "Chilonzor": "Чиланзар",
+  "Yashnobod": "Яшнабад",
+  "Mirzo Ulug'bek": "Мирзо-Улугбек",
+  "Olmazor": "Алмазар",
+  "Uchtepa": "Учтепа",
+  "Shayxontohur": "Шайхантахур",
+  "Yangihayot": "Янгихаёт",
+  "Qibray": "Кибрай",
+  "Chirchiq": "Чирчик",
+  "Boshqa tuman": "Другой район",
+  "Telefon raqami": "Номер телефона",
+  "WhatsApp orqali yuborish": "Отправить через WhatsApp",
+  "Yopish": "Закрыть",
+  "Miqdorni kiriting": "Укажите объём",
+  "Tuman tanlang": "Выберите район",
+  "Iltimos, avval mahsulotni tanlang.": "Сначала выберите материал.",
+  "Tavsiya etiladigan transport": "Рекомендуемый транспорт",
+  "Bir nechta qatnov kerak bo'lishi mumkin.": "Может потребоваться несколько рейсов.",
+  "Taxminiy narx": "Примерная стоимость",
+  "Narx so'rov bo'yicha aniqlanadi.": "Стоимость уточняется по запросу.",
+  "Tanlangan mahsulot yoki texnika": "Выбранный материал или техника",
   "ŞEBEN · OTSEV": "ЩЕБЕНЬ · ОТСЕВ",
   "ŞEBEN · MAYDA": "ЩЕБЕНЬ · МЕЛКИЙ",
   "ŞEBEN · ÖRTA": "ЩЕБЕНЬ · СРЕДНИЙ",
@@ -291,6 +368,7 @@ let currentLanguage = localStorage.getItem("profit-divider-language") === "ru" ?
 let formSuccessVisible = false;
 let calculatorErrorVisible = false;
 let lastCalculation = null;
+let updateConverterResult = null;
 
 function localizeText(text, language = currentLanguage) {
   const source = normalizeUzbekText(text.trim());
@@ -312,19 +390,40 @@ function renderCalculatorResult() {
   const format = (value) => new Intl.NumberFormat(currentLanguage === "ru" ? "ru-RU" : "uz-UZ", { maximumFractionDigits: 2 }).format(value);
   const weightUnit = currentLanguage === "ru" ? "т" : "tonna";
   const volumeUnit = currentLanguage === "ru" ? "м³" : "m³";
-  result.textContent = `${localizeText("Taxminiy hisob")}: ${format(lastCalculation.volume)} ${volumeUnit} · ${format(lastCalculation.tons)} ${weightUnit}`;
+  const product = PRODUCTS_DATA.products.find((item) => item.id === lastCalculation.productId);
+  result.replaceChildren();
+
+  const summary = document.createElement("span");
+  summary.textContent = `${localizeText("Taxminiy hisob")}: ${format(lastCalculation.volume)} ${volumeUnit} · ${format(lastCalculation.tons)} ${weightUnit}`;
+  result.append(summary);
+
+  const vehicle = document.createElement("small");
+  vehicle.textContent = `${localizeText("Tavsiya etiladigan transport")}: ${localizeText(getTruckRecommendation(lastCalculation.tons))}`;
+  result.append(vehicle);
 
   const note = document.createElement("small");
   note.textContent = localizeText("Haqiqiy hajm va oğirlik material hamda şaroitga qarab farq qilişi mumkin.");
   result.append(note);
 
-  const materialField = document.querySelector('#calculator-form [name="material"]');
-  const selectedOption = materialField?.selectedOptions[0];
-  if (selectedOption) {
-    const productName = selectedOption.dataset.product;
-    quoteLink.href = `aloqa.html?mahsulot=${encodeURIComponent(productName)}&hajm=${encodeURIComponent(`${format(lastCalculation.volume)} ${volumeUnit}`)}`;
+  if (product) {
+    const price = product.pricePerTon > 0
+      ? product.pricePerTon * lastCalculation.tons
+      : product.pricePerM3 > 0
+        ? product.pricePerM3 * lastCalculation.volume
+        : 0;
+    const priceNote = document.createElement("small");
+    priceNote.textContent = price > 0
+      ? `${localizeText("Taxminiy narx")}: ${format(price)} so'm`
+      : localizeText("Narx so'rov bo'yicha aniqlanadi.");
+    result.append(priceNote);
+    quoteLink.href = `aloqa.html?mahsulot=${encodeURIComponent(product.name)}&hajm=${encodeURIComponent(`${format(lastCalculation.volume)} ${volumeUnit}`)}`;
     quoteLink.classList.add("is-visible");
   }
+}
+
+function getTruckRecommendation(tons) {
+  const truck = PRODUCTS_DATA.equipment.find((item) => tons <= item.capacity);
+  return truck ? truck.name : "Bir nechta qatnov kerak bo'lishi mumkin.";
 }
 
 function applyLanguage(language) {
@@ -377,6 +476,130 @@ function applyLanguage(language) {
     if (message) message.textContent = localizeText("Arizangiz qabul qilindi.", language);
   }
   renderCalculatorResult();
+  if (updateConverterResult) updateConverterResult();
+}
+
+function formatPrice(value) {
+  return new Intl.NumberFormat("uz-UZ", { maximumFractionDigits: 0 }).format(value);
+}
+
+function renderProductCard(product) {
+  return `
+    <article class="product-card">
+      <div class="product-media"><div class="media-frame">
+        <img src="${product.image}" alt="${product.alt}" width="800" height="600" loading="lazy" decoding="async" />
+        <span class="media-fallback">Rasm</span>
+      </div></div>
+      <div class="product-content">
+        <span class="product-type">MAHSULOT</span>
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <div class="product-prices">${renderPriceMarkup(product)}</div>
+        <button class="button button-gold product-order" type="button" data-order-item="${product.id}">Buyurtma berish <span aria-hidden="true">↗</span></button>
+      </div>
+    </article>`;
+}
+
+function renderPriceMarkup(item) {
+  const prices = [];
+  if (item.pricePerTon > 0) prices.push({ label: "Narx / tonna", value: item.pricePerTon });
+  if (item.pricePerM3 > 0) prices.push({ label: "Narx / m³", value: item.pricePerM3 });
+  if (!prices.length) return "<span>Narx kelishuv asosida</span>";
+
+  return prices.map(({ label, value }) => `
+    <span><span>${label}</span>: <strong>${formatPrice(value)}</strong> <span>so'm</span></span>
+  `).join("");
+}
+
+function renderEquipmentCard(item) {
+  const image = item.image
+    ? `<img src="${item.image}" alt="" loading="lazy" decoding="async" />`
+    : `<svg viewBox="0 0 120 72" aria-hidden="true"><path d="M8 16h62v36H8zM70 28h23l18 17v7H70zM20 52a10 10 0 1 0 20 0m47 0a10 10 0 1 0 20 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M82 34v12h20L91 34z" fill="currentColor"/></svg>`;
+
+  return `
+    <article class="equipment-card">
+      <div class="equipment-visual">${image}</div>
+      <h3>${item.name}</h3>
+      <p>${item.description}</p>
+      <p class="equipment-price">${renderPriceMarkup(item)}</p>
+      <button class="button button-gold equipment-order" type="button" data-order-item="${item.id}">Buyurtma berish <span aria-hidden="true">↗</span></button>
+    </article>`;
+}
+
+document.querySelectorAll("[data-product-grid]").forEach((grid) => {
+  const products = grid.dataset.featured === "true"
+    ? PRODUCTS_DATA.products.filter((product) => product.featured)
+    : PRODUCTS_DATA.products;
+  grid.innerHTML = products.map(renderProductCard).join("");
+});
+
+document.querySelectorAll("[data-equipment-grid]").forEach((grid) => {
+  grid.innerHTML = PRODUCTS_DATA.equipment.map(renderEquipmentCard).join("");
+});
+
+if (document.querySelector("[data-order-item]")) {
+  const orderDialog = document.createElement("dialog");
+  orderDialog.className = "order-dialog";
+  orderDialog.id = "quick-order-dialog";
+  orderDialog.setAttribute("aria-labelledby", "quick-order-title");
+  orderDialog.innerHTML = `
+    <div class="order-dialog-heading">
+      <div><p class="eyebrow">Tezkor buyurtma</p><h2 id="quick-order-title">Buyurtma ma'lumotlari</h2></div>
+      <button class="order-dialog-close" type="button" aria-label="Yopish">×</button>
+    </div>
+    <form class="order-form" id="quick-order-form">
+      <div class="field"><label for="order-product">Tanlangan mahsulot yoki texnika</label><input id="order-product" readonly /></div>
+      <div class="field-grid">
+        <div class="field"><label for="order-quantity">Hajmi</label><input id="order-quantity" name="quantity" type="number" min="0.1" step="any" placeholder="Miqdorni kiriting" required /></div>
+        <div class="field"><label for="order-unit">O'lchov birligi</label><select id="order-unit" name="unit"><option value="tonna">Tonna</option><option value="m³">m³</option></select></div>
+      </div>
+      <div class="field"><label for="order-district">Yetkazib berish tumani</label><select id="order-district" name="district" required>
+        <option value="" selected disabled>Tuman tanlang</option>
+        <option>Bektemir</option><option>Sergeli</option><option>Yunusobod</option><option>Chilonzor</option>
+        <option>Yashnobod</option><option>Mirzo Ulug'bek</option><option>Olmazor</option><option>Uchtepa</option>
+        <option>Shayxontohur</option><option>Yangihayot</option><option>Qibray</option><option>Chirchiq</option>
+        <option value="Boshqa tuman">Boshqa tuman</option>
+      </select></div>
+      <div class="field"><label for="order-phone">Telefon raqami</label><input id="order-phone" name="phone" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required /></div>
+      <button class="button button-gold form-submit" type="submit">WhatsApp orqali yuborish <span aria-hidden="true">↗</span></button>
+    </form>`;
+  document.body.append(orderDialog);
+
+  const orderProduct = orderDialog.querySelector("#order-product");
+  const orderForm = orderDialog.querySelector("#quick-order-form");
+  let selectedOrderItem = null;
+
+  document.querySelectorAll("[data-order-item]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const itemId = button.dataset.orderItem;
+      selectedOrderItem = [...PRODUCTS_DATA.products, ...PRODUCTS_DATA.equipment].find((item) => item.id === itemId);
+      if (!selectedOrderItem) {
+        throw new Error(`Unknown order item: ${itemId}`);
+      }
+      orderProduct.value = localizeText(selectedOrderItem.name);
+      orderDialog.showModal();
+      orderDialog.querySelector("#order-quantity").focus();
+    });
+  });
+
+  orderDialog.querySelector(".order-dialog-close").addEventListener("click", () => orderDialog.close());
+  orderDialog.addEventListener("click", (event) => {
+    if (event.target === orderDialog) orderDialog.close();
+  });
+  orderForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!selectedOrderItem || !orderForm.reportValidity()) return;
+
+    const formData = new FormData(orderForm);
+    const message = [
+      "Salom! Buyurtma bo'yicha ma'lumot:",
+      `Mahsulot/texnika: ${selectedOrderItem.name}`,
+      `Hajmi: ${formData.get("quantity")} ${formData.get("unit")}`,
+      `Yetkazib berish tumani: ${formData.get("district")}`,
+      `Telefon: ${formData.get("phone")}`,
+    ].join("\n");
+    window.location.href = `https://wa.me/${ORDER_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  });
 }
 
 applyLanguage(currentLanguage);
@@ -400,52 +623,61 @@ document.querySelectorAll(".media-frame img").forEach((image) => {
   if (image.complete && image.naturalWidth > 0) showImage();
 });
 
-// Fon videosini faqat katta ekranda va harakatni kamaytirish oʻchiq boʻlsa yuklaydi.
+// Hero videosi faqat katta ekran va tez internetda yuklanadi; poster doim qoladi.
 const heroVideo = document.querySelector(".hero-video");
 if (heroVideo) {
   const heroSource = heroVideo.querySelector("source");
-  const heroError = heroVideo.closest(".hero").querySelector(".hero-video-error");
-  const desktopViewport = window.matchMedia("(min-width: 721px)");
+  const desktopViewport = window.matchMedia("(min-width: 769px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const connection = navigator.connection;
 
   const updateHeroVideo = () => {
-    if (!desktopViewport.matches || reducedMotion.matches) {
+    const connectionIsFastEnough =
+      !connection || (connection.saveData === false && connection.effectiveType === "4g");
+
+    if (!desktopViewport.matches || reducedMotion.matches || !connectionIsFastEnough) {
       heroVideo.pause();
-      heroVideo.removeAttribute("autoplay");
-      heroSource.removeAttribute("src");
-      heroVideo.load();
+      heroVideo.classList.remove("is-ready");
+      if (heroSource.hasAttribute("src")) {
+        heroSource.removeAttribute("src");
+        heroVideo.load();
+      }
       return;
     }
 
-    heroVideo.setAttribute("autoplay", "");
     if (!heroSource.hasAttribute("src")) {
       heroSource.src = heroSource.dataset.src;
       heroVideo.load();
     }
 
-    const playRequest = heroVideo.play();
-    if (playRequest) playRequest.catch(() => {
-      heroError.hidden = false;
-    });
+    heroVideo.play().catch(() => heroVideo.classList.remove("is-ready"));
   };
 
-  const showHeroVideoError = () => {
-    heroError.hidden = false;
-  };
-  heroVideo.addEventListener("error", showHeroVideoError);
-  heroSource.addEventListener("error", showHeroVideoError);
-  heroVideo.addEventListener("loadeddata", () => {
-    heroError.hidden = true;
-  });
+  heroVideo.addEventListener("canplay", () => heroVideo.classList.add("is-ready"));
+  heroVideo.addEventListener("error", () => heroVideo.classList.remove("is-ready"));
   desktopViewport.addEventListener("change", updateHeroVideo);
   reducedMotion.addEventListener("change", updateHeroVideo);
+  if (connection && typeof connection.addEventListener === "function") {
+    connection.addEventListener("change", updateHeroVideo);
+  }
   updateHeroVideo();
 }
 
-// Video ochilmasa, shu videoning yonida qisqa xabar koʻrsatadi.
+// Ishlab chiqarish videosi faqat bosilganda yuklanadi.
 document.querySelectorAll(".production-media video").forEach((video) => {
+  const source = video.querySelector("source");
+  const message = video.parentElement.querySelector(".video-error");
+
+  video.addEventListener("click", () => {
+    if (source.hasAttribute("src")) return;
+    source.src = source.dataset.src;
+    video.load();
+    video.play().catch(() => {
+      message.hidden = false;
+    });
+  });
+
   video.addEventListener("error", () => {
-    const message = video.parentElement.querySelector(".video-error");
     message.hidden = false;
   });
 });
@@ -559,10 +791,10 @@ if (calculatorForm) {
     const length = Number(calculatorForm.querySelector('[name="length"]').value);
     const width = Number(calculatorForm.querySelector('[name="width"]').value);
     const thickness = Number(calculatorForm.querySelector('[name="thickness"]').value);
-    const materialField = calculatorForm.querySelector('[name="material"]');
-    const material = materialField.value;
+    const material = calculatorForm.querySelector('[name="material"]').value;
+    const product = PRODUCTS_DATA.products.find((item) => item.id === material);
 
-    if (![length, width, thickness].every((value) => Number.isFinite(value) && value > 0) || !material) {
+    if (![length, width, thickness].every((value) => Number.isFinite(value) && value > 0) || !product) {
       calculatorErrorVisible = true;
       lastCalculation = null;
       result.textContent = localizeText("Barça ölçamlarni noldan katta kiriting va materialni tanlang.");
@@ -571,13 +803,60 @@ if (calculatorForm) {
     }
 
     const volume = length * width * thickness;
-    const densityKey = material.startsWith("shebyon-") ? "shebyon" : material;
-    const density = DENSITY_TONS_PER_M3[densityKey];
-    const tons = volume * density;
+    const tons = volume * product.density;
     calculatorErrorVisible = false;
-    lastCalculation = { volume, tons };
+    lastCalculation = { volume, tons, productId: product.id };
     renderCalculatorResult();
   });
+}
+
+const converterForm = document.querySelector("#converter-form");
+if (converterForm) {
+  const amountField = converterForm.querySelector('[name="amount"]');
+  const unitField = converterForm.querySelector('[name="unit"]');
+  const productField = converterForm.querySelector('[name="material"]');
+  const result = converterForm.querySelector("#converter-result");
+
+  const updateConversion = () => {
+    const amount = Number(amountField.value);
+    const product = PRODUCTS_DATA.products.find((item) => item.id === productField.value);
+    if (!Number.isFinite(amount) || amount <= 0 || !product) {
+      result.textContent = localizeText("Miqdorni kiriting");
+      return;
+    }
+
+    const volume = unitField.value === "tonna" ? amount / product.density : amount;
+    const tons = unitField.value === "tonna" ? amount : amount * product.density;
+    const format = (value) => new Intl.NumberFormat(currentLanguage === "ru" ? "ru-RU" : "uz-UZ", { maximumFractionDigits: 2 }).format(value);
+    result.replaceChildren();
+
+    const summary = document.createElement("span");
+    summary.textContent = `${format(volume)} m³ · ${format(tons)} ${currentLanguage === "ru" ? "т" : "tonna"}`;
+    result.append(summary);
+
+    const vehicle = document.createElement("small");
+    vehicle.textContent = `${localizeText("Tavsiya etiladigan transport")}: ${localizeText(getTruckRecommendation(tons))}`;
+    result.append(vehicle);
+
+    const note = document.createElement("small");
+    note.textContent = localizeText("Haqiqiy hajm va oğirlik material hamda şaroitga qarab farq qilişi mumkin.");
+    result.append(note);
+
+    const price = product.pricePerTon > 0
+      ? product.pricePerTon * tons
+      : product.pricePerM3 > 0
+        ? product.pricePerM3 * volume
+        : 0;
+    const priceNote = document.createElement("small");
+    priceNote.textContent = price > 0
+      ? `${localizeText("Taxminiy narx")}: ${format(price)} so'm`
+      : localizeText("Narx so'rov bo'yicha aniqlanadi.");
+    result.append(priceNote);
+  };
+
+  updateConverterResult = updateConversion;
+  converterForm.addEventListener("input", updateConversion);
+  converterForm.addEventListener("change", updateConversion);
 }
 
 document.querySelectorAll("[data-current-year]").forEach((element) => {
